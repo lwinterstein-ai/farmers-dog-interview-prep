@@ -1,0 +1,1542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Farmer's Dog Interview Field Guide</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink: #14211c;
+      --muted: #607169;
+      --paper: #fbfcf7;
+      --surface: #ffffff;
+      --field: #edf6ee;
+      --line: #d8e2da;
+      --accent: #1f8f5f;
+      --accent-2: #e4572e;
+      --warning: #b86b1f;
+      --shadow: 0 22px 70px rgba(20, 33, 28, 0.14);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      letter-spacing: 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(31, 143, 95, 0.13), transparent 32rem),
+        radial-gradient(circle at 10% 18%, rgba(228, 87, 46, 0.08), transparent 28rem),
+        linear-gradient(180deg, #f7faf2 0%, #fbfcf7 44%, #f3f8f0 100%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        linear-gradient(rgba(20, 33, 28, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 33, 28, 0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 70%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 30;
+      box-shadow: 0 0 18px rgba(31, 143, 95, 0.38);
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 56px);
+      color: #f7fff8;
+      background: rgba(20, 33, 28, 0.78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brandmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 760;
+      letter-spacing: 0.01em;
+    }
+
+    .mark {
+      width: 30px;
+      height: 30px;
+      border: 2px solid #b6f4cf;
+      border-radius: 50%;
+      position: relative;
+      box-shadow: inset 0 0 0 6px rgba(182, 244, 207, 0.16);
+    }
+
+    .mark::before,
+    .mark::after {
+      content: "";
+      position: absolute;
+      background: #b6f4cf;
+      border-radius: 999px;
+    }
+
+    .mark::before {
+      width: 15px;
+      height: 2px;
+      left: 6px;
+      top: 13px;
+      transform: rotate(-30deg);
+    }
+
+    .mark::after {
+      width: 2px;
+      height: 12px;
+      right: 8px;
+      top: 8px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: rgba(247, 255, 248, 0.72);
+      font-size: 13px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      padding: 9px 10px;
+      border-radius: 999px;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .nav a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .print-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.10);
+      border-radius: 999px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .print-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .hero {
+      min-height: 100svh;
+      color: #f7fff8;
+      display: grid;
+      align-items: end;
+      padding: 110px clamp(22px, 5vw, 74px) 58px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(110deg, rgba(12, 29, 22, 0.96) 0%, rgba(12, 29, 22, 0.88) 42%, rgba(12, 29, 22, 0.28) 100%),
+        linear-gradient(130deg, #0e1d16 0%, #18342a 48%, #90d3ad 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      background:
+        url("data:image/svg+xml,%3Csvg width='1400' height='900' viewBox='0 0 1400 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d9ffe5' stroke-opacity='.28' stroke-width='3'%3E%3Cpath d='M94 640c120-60 220-60 300 0s180 60 300 0 220-60 300 0 180 60 300 0'/%3E%3Cpath d='M150 210h180c54 0 85 20 112 62l64 100c30 48 68 72 126 72h420c78 0 120 38 120 112v86'/%3E%3Cpath d='M206 326h210c62 0 98 24 126 76l34 64c22 42 56 62 104 62h264c58 0 90 28 90 82v92'/%3E%3Cpath d='M1006 190l88 88-88 88M116 692l82-82 82 82'/%3E%3C/g%3E%3Cg fill='%23d9ffe5' fill-opacity='.62'%3E%3Ccircle cx='150' cy='210' r='9'/%3E%3Ccircle cx='1034' cy='528' r='9'/%3E%3Ccircle cx='1172' cy='642' r='9'/%3E%3Ccircle cx='576' cy='466' r='9'/%3E%3C/g%3E%3Cg fill='%23e4572e' fill-opacity='.72'%3E%3Ccircle cx='1094' cy='278' r='11'/%3E%3Ccircle cx='280' cy='692' r='8'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
+      opacity: 0.72;
+      transform: translateX(8%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 32%;
+      background: linear-gradient(0deg, rgba(12, 29, 22, 0.68), transparent);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      animation: heroIn 900ms cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .kicker {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b6f4cf;
+      margin: 0 0 18px;
+      font-weight: 760;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(56px, 9vw, 138px);
+      line-height: 0.88;
+      letter-spacing: -0.06em;
+      max-width: 860px;
+    }
+
+    .hero-title-small {
+      display: block;
+      color: rgba(247, 255, 248, 0.78);
+      font-size: clamp(34px, 5vw, 70px);
+      letter-spacing: -0.045em;
+      margin-top: 12px;
+    }
+
+    .hero-lede {
+      max-width: 640px;
+      margin: 30px 0 0;
+      font-size: clamp(18px, 2vw, 24px);
+      color: rgba(247, 255, 248, 0.78);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      border-radius: 999px;
+      padding: 12px 17px;
+      text-decoration: none;
+      font-weight: 760;
+      font-size: 14px;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button.primary {
+      background: #b6f4cf;
+      color: #102019;
+      box-shadow: 0 16px 42px rgba(13, 101, 65, 0.34);
+    }
+
+    .button.secondary {
+      color: #f7fff8;
+      border-color: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    main {
+      position: relative;
+    }
+
+    section {
+      padding: clamp(62px, 9vw, 126px) clamp(22px, 5vw, 74px);
+    }
+
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(260px, 0.48fr);
+      gap: clamp(30px, 7vw, 90px);
+      align-items: end;
+      margin-bottom: clamp(34px, 5vw, 64px);
+    }
+
+    .section-label {
+      margin: 0 0 12px;
+      color: var(--accent);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-weight: 800;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 76px);
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      max-width: 850px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .intro-copy {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 470px;
+    }
+
+    .poster-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(22px, 4vw, 48px);
+      align-items: stretch;
+    }
+
+    .big-takeaway {
+      background: var(--ink);
+      color: #f5fff6;
+      border-radius: var(--radius);
+      padding: clamp(30px, 5vw, 54px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .big-takeaway::after {
+      content: "";
+      position: absolute;
+      inset: auto -12% -24% 28%;
+      height: 45%;
+      background: radial-gradient(circle, rgba(182, 244, 207, 0.24), transparent 58%);
+    }
+
+    .big-takeaway strong {
+      display: block;
+      font-size: clamp(30px, 4.8vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .big-takeaway p {
+      position: relative;
+      z-index: 1;
+      color: rgba(245, 255, 246, 0.76);
+      font-size: 18px;
+      max-width: 620px;
+    }
+
+    .fact-rail {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .fact-row {
+      background: rgba(255, 255, 255, 0.78);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 86px 1fr;
+      gap: 18px;
+      align-items: baseline;
+    }
+
+    .fact-row .num {
+      font-size: 30px;
+      font-weight: 840;
+      letter-spacing: -0.05em;
+      color: var(--accent);
+    }
+
+    .fact-row b {
+      display: block;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .fact-row span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(22px, 4vw, 44px);
+    }
+
+    .open-panel {
+      border-top: 2px solid var(--ink);
+      padding-top: 22px;
+    }
+
+    .open-panel p,
+    .open-panel li {
+      color: var(--muted);
+    }
+
+    .open-panel ul {
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 13px;
+    }
+
+    .open-panel li {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 12px;
+    }
+
+    .open-panel li::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border-radius: 50%;
+      margin-top: 8px;
+    }
+
+    .flow {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 44px);
+      box-shadow: 0 18px 50px rgba(20, 33, 28, 0.07);
+    }
+
+    .flow svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      counter-reset: map;
+    }
+
+    .map-item {
+      position: relative;
+      padding: 22px 22px 24px;
+      border-top: 2px solid var(--ink);
+      background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0));
+      min-height: 190px;
+    }
+
+    .map-item::before {
+      counter-increment: map;
+      content: "0" counter(map);
+      display: block;
+      color: var(--accent);
+      font-weight: 840;
+      font-size: 13px;
+      margin-bottom: 28px;
+      letter-spacing: 0.12em;
+    }
+
+    .map-item b {
+      display: block;
+      font-size: 20px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .map-item span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .dark-band {
+      background: var(--ink);
+      color: #f7fff8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dark-band .section-label,
+    .dark-band .accent {
+      color: #b6f4cf;
+    }
+
+    .dark-band .intro-copy,
+    .dark-band p,
+    .dark-band li {
+      color: rgba(247, 255, 248, 0.72);
+    }
+
+    .dark-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+
+    .dark-band > .section-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1fr;
+      gap: clamp(28px, 5vw, 70px);
+      align-items: center;
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .stack-row {
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .stack-row b {
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .stack-row span {
+      color: rgba(247, 255, 248, 0.72);
+      font-size: 14px;
+    }
+
+    .metric-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(20, 33, 28, 0.07);
+      font-size: 14px;
+    }
+
+    .metric-table th,
+    .metric-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 18px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .metric-table th {
+      background: var(--ink);
+      color: #f7fff8;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .metric-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .metric-table b {
+      color: var(--ink);
+    }
+
+    .stakeholders {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .stakeholder {
+      background: var(--surface);
+      padding: 22px 18px;
+      min-height: 248px;
+    }
+
+    .stakeholder b {
+      display: block;
+      font-size: 17px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 15px;
+    }
+
+    .stakeholder small {
+      display: block;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 11px;
+      font-weight: 840;
+      margin-bottom: 9px;
+    }
+
+    .stakeholder p {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .phrases {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .phrase {
+      background: rgba(255, 255, 255, 0.82);
+      padding: 24px;
+    }
+
+    .phrase span {
+      display: block;
+      color: var(--accent);
+      font-weight: 840;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    .phrase b {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .question-bank {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    details:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 38px rgba(20, 33, 28, 0.08);
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1fr 26px;
+      gap: 18px;
+      align-items: center;
+      font-weight: 760;
+      letter-spacing: -0.015em;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--field);
+      color: var(--accent);
+      font-weight: 840;
+    }
+
+    details[open] summary::after {
+      content: "-";
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .detail-body {
+      padding: 0 22px 22px;
+      color: var(--muted);
+      display: grid;
+      gap: 13px;
+      font-size: 15px;
+    }
+
+    .detail-body b {
+      color: var(--ink);
+    }
+
+    .cases {
+      display: grid;
+      gap: 1px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .case-row {
+      display: grid;
+      grid-template-columns: 0.34fr 1fr;
+      gap: clamp(22px, 4vw, 48px);
+      background: rgba(255,255,255,0.05);
+      padding: clamp(24px, 4vw, 42px);
+    }
+
+    .case-row h3 {
+      color: #fff;
+    }
+
+    .case-row p {
+      margin-top: 10px;
+    }
+
+    .case-answer {
+      color: rgba(247, 255, 248, 0.78);
+      font-size: 16px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 38px;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: var(--line);
+      z-index: 0;
+    }
+
+    .phase {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 18px 50px rgba(20, 33, 28, 0.07);
+    }
+
+    .phase .dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 6px solid var(--paper);
+      margin-bottom: 24px;
+    }
+
+    .phase ul {
+      margin: 18px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(22px, 4vw, 44px);
+    }
+
+    .do-dont {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .do-dont > div {
+      background: var(--surface);
+      padding: 28px;
+    }
+
+    .do-dont h3 {
+      margin-bottom: 20px;
+    }
+
+    .do-dont ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+      display: grid;
+      gap: 10px;
+    }
+
+    .source-note {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 650ms ease, transform 650ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes heroIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        display: none;
+      }
+
+      .section-head,
+      .poster-strip,
+      .grid-two,
+      .system-grid,
+      .final-grid,
+      .case-row {
+        grid-template-columns: 1fr;
+      }
+
+      .map-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .stakeholders {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .timeline::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        height: 64px;
+      }
+
+      .brandmark span:not(.mark) {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 96px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .fact-row,
+      .stack-row {
+        grid-template-columns: 1fr;
+      }
+
+      .stakeholders,
+      .phrases,
+      .do-dont {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter;
+        margin: 0.55in;
+      }
+
+      body {
+        background: #fff;
+        color: #111;
+        font-size: 10.5pt;
+      }
+
+      body::before,
+      body::after,
+      .topbar,
+      .progress,
+      .hero::before,
+      .hero::after {
+        display: none !important;
+      }
+
+      .hero {
+        min-height: auto;
+        color: #111;
+        background: #fff;
+        padding: 0 0 28px;
+        border-bottom: 2pt solid #111;
+      }
+
+      .hero-inner {
+        max-width: none;
+      }
+
+      h1 {
+        font-size: 46pt;
+        letter-spacing: -0.04em;
+      }
+
+      .hero-title-small {
+        color: #333;
+        font-size: 26pt;
+      }
+
+      .hero-lede,
+      .kicker {
+        color: #333;
+      }
+
+      .hero-actions,
+      .button {
+        display: none !important;
+      }
+
+      section {
+        padding: 28px 0;
+        break-inside: avoid;
+      }
+
+      .section-inner {
+        max-width: none;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        font-size: 26pt;
+      }
+
+      h3 {
+        font-size: 16pt;
+      }
+
+      .big-takeaway,
+      .dark-band,
+      .flow,
+      .metric-table,
+      .phase,
+      details,
+      .stakeholder,
+      .phrase,
+      .do-dont > div {
+        background: #fff !important;
+        color: #111 !important;
+        box-shadow: none !important;
+      }
+
+      .dark-band p,
+      .dark-band li,
+      .case-answer,
+      .intro-copy,
+      .open-panel p,
+      .open-panel li,
+      .stakeholder p,
+      .detail-body,
+      .phase ul,
+      .do-dont ol {
+        color: #333 !important;
+      }
+
+      .poster-strip,
+      .grid-two,
+      .system-grid,
+      .final-grid,
+      .timeline,
+      .stakeholders,
+      .phrases,
+      .do-dont,
+      .map-grid,
+      .case-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .map-item,
+      .open-panel {
+        break-inside: avoid;
+      }
+
+      details {
+        break-inside: avoid;
+      }
+
+      details:not([open]) .detail-body {
+        display: block;
+      }
+
+      summary::after {
+        display: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brandmark"><span class="mark" aria-hidden="true"></span><span>Interview Field Guide</span></div>
+    <nav class="nav" aria-label="Report sections">
+      <a href="#mandate">Mandate</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#systems">Systems</a>
+      <a href="#stakeholders">Stakeholders</a>
+      <a href="#cases">Cases</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+    <button class="print-btn" type="button" onclick="window.print()">Save as PDF</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Senior Manager of Planning interview prep</p>
+      <h1>The Farmer's Dog <span class="hero-title-small">Demand Planning Field Guide</span></h1>
+      <p class="hero-lede">A sharp, interview-ready crash course on the company, the planning mandate, the operating constraints, and the phrases you should have ready.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#checklist">Go to night-before checklist</a>
+        <a class="button secondary" href="#cases">Practice the cases</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="mandate">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">The read in 90 seconds</p>
+            <h2>This is not just a forecasting job. It is an operating-system rebuild.</h2>
+          </div>
+          <p class="intro-copy">The role exists because the business has scaled past spreadsheet-era planning. Your winning frame is builder-operator: turn messy demand signals into reliable production, inventory, and financial decisions.</p>
+        </div>
+
+        <div class="poster-strip reveal">
+          <div class="big-takeaway">
+            <strong>Build the bridge between data science and frozen food reality.</strong>
+            <p>The core mandate is to replace manual Excel and Google Sheets workflows with governed forecasting pipelines, scenario tools, and S&OP/IBP discipline that still respects the physical constraints of human-grade fresh food.</p>
+          </div>
+          <div class="fact-rail" aria-label="Key facts">
+            <div class="fact-row"><span class="num">1B+</span><div><b>Meals delivered</b><span>Use this as proof of scale and data volume.</span></div></div>
+            <div class="fact-row"><span class="num">$150M+</span><div><b>Funding raised</b><span>Use the job brief number unless stronger sources are needed.</span></div></div>
+            <div class="fact-row"><span class="num">2</span><div><b>Direct reports</b><span>Lead a small team while influencing across the company.</span></div></div>
+            <div class="fact-row"><span class="num">4x1</span><div><b>Hybrid culture</b><span>Four days in office; collaboration is part of the job.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="grid-two">
+          <div class="open-panel reveal">
+            <h3>What the company does</h3>
+            <p>The Farmer's Dog sells fresh, human-grade, personalized dog food through a direct-to-consumer subscription model. Customers provide dog profile data, the company calculates portions and recipes, then sends frozen meals to the door.</p>
+            <ul>
+              <li>Personalization turns pet biology into a demand signal.</li>
+              <li>Fresh food turns inventory into a clock.</li>
+              <li>Subscription behavior turns churn, skips, pauses, and retention into planning inputs.</li>
+            </ul>
+          </div>
+          <div class="open-panel reveal">
+            <h3>What the role solves</h3>
+            <p>The Senior Manager owns the evolution of demand planning from manual and reactive to automated and decision-ready. The work touches Growth, Finance, Operations, DSI, Fulfillment, and the planning team.</p>
+            <ul>
+              <li>Forecast subscriber, promotion, pricing, seasonality, launch, and Walmart.com demand.</li>
+              <li>Translate demand into recipe mix, ingredient BOM, capacity, and inventory plans.</li>
+              <li>Use BigQuery, Sigma, Hex, Looker, SQL, and AI/ML without making the system brittle.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="challenges">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Challenge map</p>
+            <h2>The planner is filtering volatility through a cold-chain machine.</h2>
+          </div>
+          <p class="intro-copy">The best answers separate demand streams, then show how each signal becomes a physical plan constrained by shelf life, recipe mix, co-man capacity, and service levels.</p>
+        </div>
+        <div class="flow reveal" aria-label="Demand planning flow diagram">
+          <svg viewBox="0 0 1100 380" role="img" aria-label="Demand signals move through S&OP and become supply decisions">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L0,6 L9,3 z" fill="#1f8f5f"></path>
+              </marker>
+            </defs>
+            <rect x="25" y="40" width="220" height="84" rx="20" fill="#edf6ee" stroke="#d8e2da"></rect>
+            <text x="48" y="76" font-size="22" font-weight="800" fill="#14211c">Subscriber base</text>
+            <text x="48" y="104" font-size="14" fill="#607169">recurring cohorts, skips, churn</text>
+            <rect x="25" y="152" width="220" height="84" rx="20" fill="#fff7f1" stroke="#ead7c9"></rect>
+            <text x="48" y="188" font-size="22" font-weight="800" fill="#14211c">Acquisition</text>
+            <text x="48" y="216" font-size="14" fill="#607169">promos, pricing, seasonality</text>
+            <rect x="25" y="264" width="220" height="84" rx="20" fill="#eef3f9" stroke="#d8e2da"></rect>
+            <text x="48" y="300" font-size="22" font-weight="800" fill="#14211c">Walmart.com</text>
+            <text x="48" y="328" font-size="14" fill="#607169">digital channel signal only</text>
+
+            <path d="M245 82 C340 82 344 188 430 188" stroke="#1f8f5f" stroke-width="4" fill="none" marker-end="url(#arrow)"></path>
+            <path d="M245 194 C330 194 344 194 430 194" stroke="#1f8f5f" stroke-width="4" fill="none" marker-end="url(#arrow)"></path>
+            <path d="M245 306 C340 306 344 200 430 200" stroke="#1f8f5f" stroke-width="4" fill="none" marker-end="url(#arrow)"></path>
+
+            <rect x="430" y="106" width="250" height="172" rx="28" fill="#14211c"></rect>
+            <text x="470" y="162" font-size="30" font-weight="850" fill="#ffffff">S&amp;OP / IBP</text>
+            <text x="470" y="198" font-size="15" fill="#b6f4cf">one source of truth</text>
+            <text x="470" y="224" font-size="15" fill="#d7e8dc">scenario planning, budget alignment,</text>
+            <text x="470" y="248" font-size="15" fill="#d7e8dc">risk quantification, human overrides</text>
+
+            <path d="M680 192 C752 192 760 102 835 102" stroke="#1f8f5f" stroke-width="4" fill="none" marker-end="url(#arrow)"></path>
+            <path d="M680 192 C752 192 760 192 835 192" stroke="#1f8f5f" stroke-width="4" fill="none" marker-end="url(#arrow)"></path>
+            <path d="M680 192 C752 192 760 282 835 282" stroke="#1f8f5f" stroke-width="4" fill="none" marker-end="url(#arrow)"></path>
+
+            <rect x="835" y="60" width="220" height="84" rx="20" fill="#edf6ee" stroke="#d8e2da"></rect>
+            <text x="858" y="96" font-size="22" font-weight="800" fill="#14211c">BOM + capacity</text>
+            <text x="858" y="124" font-size="14" fill="#607169">recipes, ingredients, co-man slots</text>
+            <rect x="835" y="152" width="220" height="84" rx="20" fill="#edf6ee" stroke="#d8e2da"></rect>
+            <text x="858" y="188" font-size="22" font-weight="800" fill="#14211c">Inventory</text>
+            <text x="858" y="216" font-size="14" fill="#607169">WOH, FEFO, turns, spoilage</text>
+            <rect x="835" y="244" width="220" height="84" rx="20" fill="#edf6ee" stroke="#d8e2da"></rect>
+            <text x="858" y="280" font-size="22" font-weight="800" fill="#14211c">Service level</text>
+            <text x="858" y="308" font-size="14" fill="#607169">OTIF, trust, retention, LTV</text>
+          </svg>
+        </div>
+
+        <div class="map-grid reveal" style="margin-top: 34px;">
+          <div class="map-item"><b>DTC subscription demand</b><span>Recurring cohorts are more deterministic, but churn, skips, pauses, and payment failures still need active modeling.</span></div>
+          <div class="map-item"><b>Acquisition volatility</b><span>Promos and top-of-funnel campaigns can create spikes that should not be baked into the stable baseline.</span></div>
+          <div class="map-item"><b>Recipe and BOM translation</b><span>A box forecast is not enough. Demand must explode into recipes, ounces, ingredients, and supplier needs.</span></div>
+          <div class="map-item"><b>Fresh food FEFO</b><span>Safety stock is constrained by shelf life. Over-forecasting burns margin through spoilage.</span></div>
+          <div class="map-item"><b>Walmart.com nuance</b><span>Discuss it as a digital channel and third-party e-commerce demand signal, not physical Walmart shelves.</span></div>
+          <div class="map-item"><b>Biological switching cost</b><span>A missed delivery can disrupt a dog's diet, damage trust, and accelerate churn. Stockout risk is retention risk.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="systems" class="dark-band">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Systems map</p>
+            <h2>The pitch: governed automation, not blind automation.</h2>
+          </div>
+          <p class="intro-copy">You should sound technically fluent without sounding theoretical. AI is useful only when it improves decisions and adoption.</p>
+        </div>
+        <div class="system-grid reveal">
+          <div class="stack">
+            <div class="stack-row"><b>BigQuery</b><span>Central warehouse for cohort, order, inventory, campaign, and operational data.</span></div>
+            <div class="stack-row"><b>SQL</b><span>The language of trust. Rebuild spreadsheet logic as testable transformations.</span></div>
+            <div class="stack-row"><b>Sigma / Looker</b><span>Governed stakeholder dashboards for WOH, forecast accuracy, bias, budget variance, and service risk.</span></div>
+            <div class="stack-row"><b>Hex</b><span>Scenario planning workspace for promotions, recipe launches, and supply disruptions.</span></div>
+            <div class="stack-row"><b>NetSuite</b><span>ERP/system of record for inventory, purchasing, actuals, and financial reconciliation.</span></div>
+          </div>
+          <div>
+            <h3>How to say it</h3>
+            <p style="margin-top: 18px;">"I would not rip out the spreadsheets on day one. I would audit the logic, rebuild it in governed pipelines, run the old and new process in parallel for one S&OP cycle, then measure where the system and human planners each add value."</p>
+            <p style="margin-top: 18px;">Use AI/ML for anomaly detection, churn risk, promotion lift, forecast bias, and early-warning signals. Keep human overrides auditable. Track Forecast Value Added so the team learns which interventions actually improve accuracy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Metric vocabulary</p>
+            <h2>Know the KPIs, but tie every one to a decision.</h2>
+          </div>
+          <p class="intro-copy">The interview is not a glossary test. It is a test of whether you can connect metrics to margin, customer trust, and supply execution.</p>
+        </div>
+        <table class="metric-table reveal">
+          <thead>
+            <tr><th>Metric</th><th>What it means here</th><th>How to use it in answers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Forecast accuracy / bias</b></td><td>Accuracy says how close; bias says whether errors consistently run high or low.</td><td>Bias matters because chronic over-forecasting creates spoilage and working capital drag.</td></tr>
+            <tr><td><b>WOH / inventory turns</b></td><td>Weeks on hand and velocity of inventory through the network.</td><td>Balance service protection against fresh-food expiration and cold-storage cost.</td></tr>
+            <tr><td><b>Service level / OTIF</b></td><td>Whether customers receive the right product on time and in full.</td><td>In fresh pet food, service level is also retention protection.</td></tr>
+            <tr><td><b>Attainment</b></td><td>Whether production achieved the planned output.</td><td>Use it to link forecast quality to actual kitchen and co-man performance.</td></tr>
+            <tr><td><b>COGS / mix / PPV</b></td><td>Cost impact from recipe mix, ingredient prices, supplier contracts, and procurement variance.</td><td>Show Finance that demand planning is margin stewardship, not just volume planning.</td></tr>
+            <tr><td><b>FVA</b></td><td>Forecast Value Added measures whether manual overrides beat the baseline.</td><td>Use it to make human-in-the-loop planning empirical rather than political.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="stakeholders">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Interview rooms</p>
+            <h2>Every stakeholder hears a different version of the same operating thesis.</h2>
+          </div>
+          <p class="intro-copy">Adapt your examples by audience while keeping one consistent message: make demand visible, constrained, financial, and actionable.</p>
+        </div>
+        <div class="stakeholders reveal">
+          <div class="stakeholder"><small>Planning / DSI</small><b>Can you build the system?</b><p>Emphasize SQL, pipelines, model governance, scenario planning, and parallel-run adoption.</p></div>
+          <div class="stakeholder"><small>Finance</small><b>Can you protect margin?</b><p>Speak in COGS, WOH, spoilage, PPV, forecast-to-budget variance, and working capital.</p></div>
+          <div class="stakeholder"><small>Operations</small><b>Can you respect physics?</b><p>Show co-man, MOQ, lead-time, production schedule, BOM, and yield-loss empathy.</p></div>
+          <div class="stakeholder"><small>Growth</small><b>Can you enable ambition?</b><p>Turn campaign calendars and Walmart.com signals into probabilistic, capacity-aware plans.</p></div>
+          <div class="stakeholder"><small>Fulfillment</small><b>Can you put inventory where demand lands?</b><p>Use regional demand, node balancing, cold-chain risk, OTIF, and proactive customer communication.</p></div>
+          <div class="stakeholder"><small>People / Culture</small><b>Can you lead without ego?</b><p>Lean into One Team, psychological safety, hypothesis testing, and respect for spreadsheet-era operators.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Talk tracks</p>
+            <h2>Memorable phrases beat generic confidence.</h2>
+          </div>
+          <p class="intro-copy">These are the lines to keep returning to. They are specific, defensible, and hard to fake.</p>
+        </div>
+        <div class="phrases reveal">
+          <div class="phrase"><span>01</span><b>"Separate deterministic subscriber demand from probabilistic acquisition and Walmart.com demand."</b></div>
+          <div class="phrase"><span>02</span><b>"Translate top-line demand into ingredient-level BOM and capacity-constrained production schedules."</b></div>
+          <div class="phrase"><span>03</span><b>"A stockout is not just a missed sale; it can damage pet health, trust, and LTV."</b></div>
+          <div class="phrase"><span>04</span><b>"The goal is governed automation, not automation theater."</b></div>
+          <div class="phrase"><span>05</span><b>"S&OP is the operating system that aligns Growth ambition with physical supply reality."</b></div>
+          <div class="phrase"><span>06</span><b>"Use FVA to learn when human judgment improves the model and when it adds noise."</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Question bank</p>
+            <h2>Practice with questions that expose actual operating judgment.</h2>
+          </div>
+          <p class="intro-copy">Open the questions to rehearse answer structure. In print/PDF, all answers are expanded.</p>
+        </div>
+        <div class="question-bank reveal">
+          <details open>
+            <summary>How would you migrate the team from Google Sheets into BigQuery and Sigma?</summary>
+            <div class="detail-body"><p><b>Tests:</b> technical architecture and change management.</p><p><b>Strong answer:</b> audit the spreadsheet logic, rebuild it in SQL, run both systems in parallel for one S&OP cycle, then move stakeholder views into Sigma once accuracy and adoption are proven.</p><p><b>Red flag:</b> rip-and-replace without respecting the operators who built the current process.</p></div>
+          </details>
+          <details>
+            <summary>When should you use ML instead of a traditional statistical forecast?</summary>
+            <div class="detail-body"><p><b>Tests:</b> pragmatic AI fluency.</p><p><b>Strong answer:</b> stable subscriber cohorts may be fine with time-series approaches; ML is more useful for multivariate churn, promotion lift, anomaly detection, Walmart.com signals, weather, and operational risk.</p><p><b>Red flag:</b> pushing neural networks for simple linear trends.</p></div>
+          </details>
+          <details>
+            <summary>How do you balance higher WOH for service levels against Finance's inventory reduction mandate?</summary>
+            <div class="detail-body"><p><b>Tests:</b> S&OP mediation.</p><p><b>Strong answer:</b> quantify carrying cost and FEFO spoilage risk against probabilistic LTV loss from stockout. Recommend a tiered, data-backed buffer strategy.</p><p><b>Red flag:</b> treating either Finance or Operations as wrong by default.</p></div>
+          </details>
+          <details>
+            <summary>Growth wants a flash promo tomorrow, but co-man capacity is locked. What do you do?</summary>
+            <div class="detail-body"><p><b>Tests:</b> crisis judgment.</p><p><b>Strong answer:</b> triage inventory, identify fulfillment ceiling, quantify margin cost of expedite options, work with Growth on throttling or delayed delivery, and protect existing subscribers first.</p><p><b>Red flag:</b> promising infinite supply or blaming Growth.</p></div>
+          </details>
+          <details>
+            <summary>How do you forecast the Walmart.com channel?</summary>
+            <div class="detail-body"><p><b>Tests:</b> omnichannel nuance.</p><p><b>Strong answer:</b> treat Walmart.com as a new digital e-commerce demand signal with limited history. Use daily platform signal, cohort quality, conversion, cannibalization, and halo analysis. Do not assume physical store shelves.</p><p><b>Red flag:</b> extrapolating Freshpet's fridge model onto The Farmer's Dog.</p></div>
+          </details>
+          <details>
+            <summary>Why do you want a 4-day in-office culture?</summary>
+            <div class="detail-body"><p><b>Tests:</b> cultural fit.</p><p><b>Strong answer:</b> planning failures require fast, high-bandwidth cross-functional problem solving. In-person collaboration helps align Finance, Ops, Growth, DSI, and Fulfillment quickly when constraints change.</p><p><b>Red flag:</b> sounding reluctant or framing collaboration as a tax.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="dark-band">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Case drills</p>
+            <h2>Five scenarios to rehearse out loud.</h2>
+          </div>
+          <p class="intro-copy">The cases should sound structured, quantitative, and cross-functional. The goal is not a perfect answer; it is a senior operating reflex.</p>
+        </div>
+        <div class="cases reveal">
+          <div class="case-row">
+            <div><h3>Subscriber cohort decay</h3><p>10,000 discounted January subscribers. 40% churn by month three. Plan April.</p></div>
+            <div class="case-answer">Decouple the cohort. Forecast 6,000 active users, translate profile mix into BOM, monitor early churn in Sigma, and adjust April orders within lead-time windows.</div>
+          </div>
+          <div class="case-row">
+            <div><h3>Unplanned promotion</h3><p>Growth wants to close a 5% Q2 gap with a promo tomorrow.</p></div>
+            <div class="case-answer">Run a Hex scenario: current WOH, available slots, transit time, and maximum fulfillable volume before core subscribers are at risk. Support Growth with a constraint-aware answer.</div>
+          </div>
+          <div class="case-row">
+            <div><h3>Forecast miss</h3><p>New recipe underperformed. Eight weeks on hand; six weeks shelf life.</p></div>
+            <div class="case-answer">Alert Finance, quantify spoilage exposure, partner with Marketing on targeted value recovery, code unavoidable write-off as variance, and run a post-mortem on the forecast miss.</div>
+          </div>
+          <div class="case-row">
+            <div><h3>Walmart.com shift</h3><p>Digital channel volume up, DTC growth slowed.</p></div>
+            <div class="case-answer">Analyze cannibalization vs. halo. If demand is channel-shifting, route inventory differently. If incremental, secure capacity. Keep the language digital, not physical retail.</div>
+          </div>
+          <div class="case-row">
+            <div><h3>Spreadsheet deprecation</h3><p>The team is afraid of losing its legacy planning sheets.</p></div>
+            <div class="case-answer">Respect the sheet as embedded business logic. Rebuild it in BigQuery, create Sigma views, run in parallel for one S&OP cycle, then deprecate only after trust is earned.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">30 / 60 / 90</p>
+            <h2>Show up with a realistic first-quarter operating plan.</h2>
+          </div>
+          <p class="intro-copy">This plan proves you understand both the technical migration and the physical business. It avoids theatrical transformation language.</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="phase">
+            <div class="dot"></div>
+            <h3>Days 1-30: Diagnose</h3>
+            <ul>
+              <li>Audit current sheets, inputs, and manual overrides.</li>
+              <li>Map data flow from DTC and channel signals into planning.</li>
+              <li>Interview Growth, Finance, Ops, DSI, and Fulfillment.</li>
+              <li>Visit production or co-man context if possible.</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="dot"></div>
+            <h3>Days 31-60: Parallel run</h3>
+            <ul>
+              <li>Stand up the first BigQuery pipeline for a high-volume recipe.</li>
+              <li>Build WOH and forecast accuracy dashboards.</li>
+              <li>Introduce FVA tracking and exception definitions.</li>
+              <li>Run old and new process side by side.</li>
+            </ul>
+          </div>
+          <div class="phase">
+            <div class="dot"></div>
+            <h3>Days 61-90: Operate</h3>
+            <ul>
+              <li>Run first system-driven S&OP meeting.</li>
+              <li>Launch scenario model for promotion and pricing risk.</li>
+              <li>Set lead-time SLAs with Growth and Supply Chain.</li>
+              <li>Publish the roadmap for broader model adoption.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">Night-before checklist</p>
+            <h2>What you need to remember when the interview starts.</h2>
+          </div>
+          <p class="intro-copy">If you can hold this final page in your head, you will sound specific, prepared, and hard to confuse.</p>
+        </div>
+        <div class="final-grid">
+          <div class="open-panel reveal">
+            <h3>Ten ideas to remember</h3>
+            <ul>
+              <li>Decouple recurring cohort demand from acquisition demand.</li>
+              <li>Forecasts must become ingredient-level BOM requirements.</li>
+              <li>Fresh food means FEFO; over-forecasting creates spoilage.</li>
+              <li>Stockouts can harm trust and LTV, not just revenue.</li>
+              <li>Move spreadsheet logic into governed BigQuery/Sigma workflows.</li>
+              <li>Use AI for sensing and alerts, not hand-wavy replacement.</li>
+              <li>Measure human overrides with FVA.</li>
+              <li>Treat S&OP as an alignment engine.</li>
+              <li>Discuss Walmart.com as digital e-commerce, not physical shelves.</li>
+              <li>Lead as One Team: no blame, no silos, no ego.</li>
+            </ul>
+          </div>
+          <div class="do-dont reveal">
+            <div>
+              <h3>Say this</h3>
+              <ol>
+                <li>"Capacity-constrained BOM schedules."</li>
+                <li>"Deterministic subscriber demand vs. probabilistic acquisition."</li>
+                <li>"Governed pipelines with auditable human overrides."</li>
+                <li>"Balancing service levels with FEFO spoilage risk."</li>
+                <li>"Walmart.com digital omnichannel demand signals."</li>
+              </ol>
+            </div>
+            <div>
+              <h3>Avoid this</h3>
+              <ol>
+                <li>Assuming physical Walmart freezers.</li>
+                <li>Solving volatility by just raising safety stock.</li>
+                <li>Promising 100% AI automation.</li>
+                <li>Importing generic kibble best practices.</li>
+                <li>Blaming Growth, Finance, or Operations.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <p class="source-note reveal" style="margin-top: 46px;">Prepared from the provided job brief and local deep-research reports in <code>deep-research-reports/</code>, especially <code>Senior Manager of Planning Interview Research and Preparation Guide.md</code>. Financial and private-company scale estimates should be phrased as evidence-supported unless verified in the interview process.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const progress = document.querySelector('.progress');
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('details').forEach((detail) => {
+        detail.dataset.wasOpen = detail.open ? 'true' : 'false';
+        detail.open = true;
+      });
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.querySelectorAll('details').forEach((detail) => {
+        detail.open = detail.dataset.wasOpen === 'true';
+        delete detail.dataset.wasOpen;
+      });
+    });
+  </script>
+</body>
+</html>
